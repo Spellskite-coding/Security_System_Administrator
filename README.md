@@ -1,6 +1,6 @@
 # Security & Systems Administration
 
-A collection of hands-on lab guides and production procedures covering **network engineering** (Cisco IOS / CCNA-level) and **secure systems administration** (Linux/FreeBSD hardening, SIEM deployment, SOC automation).
+A collection of hands-on lab guides and production procedures covering **network engineering** (Cisco IOS / CCNA-level) and **secure systems administration** (Linux/FreeBSD hardening, SELinux, SIEM deployment, SOC automation, infrastructure monitoring).
 
 Each guide documents a real lab or homelab deployment end-to-end: architecture, full CLI/configuration listings, validation steps, and — where relevant — an incident log of the errors actually hit during the build and how they were fixed. Nothing here is theoretical fluff; every command was run against a real topology (Cisco Packet Tracer / physical Raspberry Pi / FreeBSD jail) before being written up.
 
@@ -21,7 +21,7 @@ Cisco IOS network engineering labs — VLANs, inter-VLAN routing, EtherChannel, 
 
 ## 🛡️ `system-administration/`
 
-Secure systems administration guides built on a real Raspberry Pi homeserver and a FreeBSD SOC lab: homelab hardening, native SIEM deployment, SOC-to-ITSM automation, and intrusion-detection/honeypot setups. Every procedure was run against a real machine (Raspberry Pi 4/8GB running Debian, or FreeBSD 14.3) rather than a purely theoretical writeup, and includes the practical errors hit along the way.
+Secure systems administration guides built on a real Raspberry Pi homeserver and a FreeBSD SOC lab: homelab hardening, native SIEM deployment, SOC-to-ITSM automation, intrusion-detection/honeypot setups, and a Red Hat–family server confined with SELinux. Every procedure was run against a real machine (Raspberry Pi 4/8GB running Debian or Rocky Linux 9, or FreeBSD 14.3) rather than a purely theoretical writeup, and includes the practical errors hit along the way.
 
 | Guide | Topics |
 |---|---|
@@ -30,14 +30,15 @@ Secure systems administration guides built on a real Raspberry Pi homeserver and
 | [`03-wazuh-glpi-soc-automation.pdf`](./system-administration/03-wazuh-glpi-soc-automation.pdf) | Turns critical Wazuh SIEM alerts into qualified GLPI ITSM tickets automatically, cutting SOC mean-time-to-respond (MTTR) |
 | [`04-samba-fim-clamav-active-response.pdf`](./system-administration/04-samba-fim-clamav-active-response.pdf) | Couples Wazuh's real-time File Integrity Monitoring (FIM/Syscheck) with a ClamAV daemon to automatically scan every file dropped on a Samba share and log/alert on detections — validated with an EICAR test file |
 | [`05-freebsd-soc-suricata-cowrie-honeypot.pdf`](./system-administration/05-freebsd-soc-suricata-cowrie-honeypot.pdf) | A lightweight mini-SOC on FreeBSD 14.3 combining a Suricata IDS/IPS with a Cowrie SSH/Telnet honeypot, isolated inside a FreeBSD jail |
+| [`06-linux-raspberry-pi-homelab-guide.pdf`](./system-administration/06-linux-raspberry-pi-homelab-guide.pdf) | Rocky Linux 9 on a Raspberry Pi 4 with SELinux enforcing from day one: image choice and flashing, the Pi-specific kernel/initramfs pitfall, key-only SSH, hands-on SELinux labs (reading AVCs, relabel vs. boolean), a confined WordPress wiki with no outbound access for PHP (managed with WP-CLI), a weekly systemd-timer maintenance job, Zabbix 7.0 LTS monitoring (Pi metrics, SoC temperature, router ICMP) and SD-card wear mitigation |
 
-**Toolchain:** Debian (ARM64) · FreeBSD 14.3 · Docker · Wazuh · GLPI · ClamAV · Samba · Suricata · Cowrie · UFW · systemd
+**Toolchain:** Debian (ARM64) · Rocky Linux 9 (aarch64) · FreeBSD 14.3 · SELinux · Docker · Wazuh · GLPI · ClamAV · Samba · Suricata · Cowrie · Zabbix · Apache httpd · PHP-FPM · MariaDB · WordPress · WP-CLI · UFW · firewalld · systemd
 
 ## About
 
 Written and maintained by **Enzo Demaretz** — Security Engineer / CTI & DFIR Analyst, currently on a purple team.
 
-Certifications: Blue Team Level 1 · Security Analyst Level 1 · Certified CyberDefender Level 1 · Security+ · Network+ · M2i Certified Pentester · Security 101 · TOSA DigComp · FormIP Network Administrator · Permis d'OSINT (Oscar Zulu Crew)
+Certifications: Blue Team Level 1 · Security Analyst Level 1 · Certified CyberDefender Level 1 · Security+ · Network+ · AI Security 1 · M2i Certified Pentester · Security 101 · TOSA DigComp · FormIP Network Administrator · Permis d'OSINT (Oscar Zulu Crew)
 
 ## License
 
