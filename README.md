@@ -1,8 +1,8 @@
 # Security & Systems Administration
 
-A collection of hands-on lab guides and production procedures covering **network engineering** (Cisco IOS / CCNA-level) and **secure systems administration** (Linux/FreeBSD hardening, SELinux, SIEM deployment, SOC automation, infrastructure monitoring).
+A collection of hands-on lab guides and production procedures covering **network engineering** (Cisco IOS / CCNA-level) and **secure systems administration** (Linux/FreeBSD hardening, SELinux, SIEM deployment, SOC automation, infrastructure monitoring, Windows Server and Active Directory).
 
-Each guide documents a real lab or homelab deployment end-to-end: architecture, full CLI/configuration listings, validation steps, and — where relevant — an incident log of the errors actually hit during the build and how they were fixed. Nothing here is theoretical fluff; every command was run against a real topology (Cisco Packet Tracer / physical Raspberry Pi / FreeBSD jail) before being written up.
+Each guide documents a real lab or homelab deployment end-to-end: architecture, full CLI/configuration listings, validation steps, and — where relevant — an incident log of the errors actually hit during the build and how they were fixed. Nothing here is theoretical fluff; every command was run against a real topology (Cisco Packet Tracer / physical Raspberry Pi / FreeBSD jail / KVM virtual machines) before being written up.
 
 All guides are provided as **standalone PDFs** — download the one(s) you're interested in and read them offline; no need to clone the whole repository.
 
@@ -21,7 +21,7 @@ Cisco IOS network engineering labs — VLANs, inter-VLAN routing, EtherChannel, 
 
 ## 🛡️ `system-administration/`
 
-Secure systems administration guides built on a real Raspberry Pi homeserver and a FreeBSD SOC lab: homelab hardening, native SIEM deployment, SOC-to-ITSM automation, intrusion-detection/honeypot setups, and a Red Hat–family server confined with SELinux. Every procedure was run against a real machine (Raspberry Pi 4/8GB running Debian or Rocky Linux 9, or FreeBSD 14.3) rather than a purely theoretical writeup, and includes the practical errors hit along the way.
+Secure systems administration guides built on a real Raspberry Pi homeserver, a FreeBSD SOC lab and a virtualized Windows domain: homelab hardening, native SIEM deployment, SOC-to-ITSM automation, intrusion-detection/honeypot setups, a Red Hat–family server confined with SELinux, and a Windows Server 2025 Active Directory lab. Every procedure was run against a real machine (Raspberry Pi 4/8GB running Debian or Rocky Linux 9, FreeBSD 14.3, or Windows VMs on KVM) rather than a purely theoretical writeup, and includes the practical errors hit along the way.
 
 | Guide | Topics |
 |---|---|
@@ -31,8 +31,9 @@ Secure systems administration guides built on a real Raspberry Pi homeserver and
 | [`04-samba-fim-clamav-active-response.pdf`](./system-administration/04-samba-fim-clamav-active-response.pdf) | Couples Wazuh's real-time File Integrity Monitoring (FIM/Syscheck) with a ClamAV daemon to automatically scan every file dropped on a Samba share and log/alert on detections — validated with an EICAR test file |
 | [`05-freebsd-soc-suricata-cowrie-honeypot.pdf`](./system-administration/05-freebsd-soc-suricata-cowrie-honeypot.pdf) | A lightweight mini-SOC on FreeBSD 14.3 combining a Suricata IDS/IPS with a Cowrie SSH/Telnet honeypot, isolated inside a FreeBSD jail |
 | [`06-linux-raspberry-pi-homelab-guide.pdf`](./system-administration/06-linux-raspberry-pi-homelab-guide.pdf) | Rocky Linux 9 on a Raspberry Pi 4 with SELinux enforcing from day one: image choice and flashing, the Pi-specific kernel/initramfs pitfall, key-only SSH, hands-on SELinux labs (reading AVCs, relabel vs. boolean), a confined WordPress wiki with no outbound access for PHP (managed with WP-CLI), a weekly systemd-timer maintenance job, Zabbix 7.0 LTS monitoring (Pi metrics, SoC temperature, router ICMP) and SD-card wear mitigation |
+| [`07-windows-server-active-directory-lab.pdf`](./system-administration/07-windows-server-active-directory-lab.pdf) | Windows Server 2025 domain controller on an isolated KVM/libvirt network (virt-manager on a Fedora host, SELinux-labeled images): AD DS forest promotion and post-promotion validation (`dcdiag`, RID pool, FSMO roles, SRV records), AD-integrated DNS with a reverse zone, an authorized DHCP scope with exclusion and options, OU design with users, groups and a least-privilege password-reset delegation, a Windows 11 Enterprise client with emulated TPM 2.0 and Secure Boot joined to the domain, and a session-lock GPO verified with `gpupdate` and `gpresult`, plus a troubleshooting log of every error met during the build |
 
-**Toolchain:** Debian (ARM64) · Rocky Linux 9 (aarch64) · FreeBSD 14.3 · SELinux · Docker · Wazuh · GLPI · ClamAV · Samba · Suricata · Cowrie · Zabbix · Apache httpd · PHP-FPM · MariaDB · WordPress · WP-CLI · UFW · firewalld · systemd
+**Toolchain:** Debian (ARM64) · Rocky Linux 9 (aarch64) · FreeBSD 14.3 · SELinux · Docker · Wazuh · GLPI · ClamAV · Samba · Suricata · Cowrie · Zabbix · Apache httpd · PHP-FPM · MariaDB · WordPress · WP-CLI · UFW · firewalld · systemd · Windows Server 2025 · Active Directory (AD DS) · Windows DNS/DHCP · Group Policy · Windows 11 · PowerShell · KVM/QEMU · libvirt · virt-manager · Fedora
 
 ## About
 
